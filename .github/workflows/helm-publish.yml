@@ -27,7 +27,7 @@ permissions:
 jobs:
   publish:
     if: github.repository == 'we-promise/sure'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     outputs:
       chart_version: ${{ steps.version.outputs.chart_version }}
       app_version: ${{ steps.version.outputs.app_version }}
