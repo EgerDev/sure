@@ -44,7 +44,7 @@ env:
 jobs:
   recorded_evals:
     name: Recorded evals
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 20
 
     services:

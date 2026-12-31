@@ -12,7 +12,7 @@ on:
 jobs:
   # The pinned ruby/setup-ruby action does not support Ubuntu 26.04.
   scan_ruby:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 10
     steps:
       - name: Checkout code
@@ -33,7 +33,7 @@ jobs:
         run: bundle exec bundler-audit check --update
 
   scan_js:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 10
     steps:
       - name: Checkout code
@@ -69,7 +69,7 @@ jobs:
           done
 
   lint:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 10
     steps:
       - name: Checkout code
@@ -87,7 +87,7 @@ jobs:
         run: bin/rubocop -f github
 
   lint_js:
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     steps:
       - name: Checkout code
@@ -112,7 +112,7 @@ jobs:
   # file across two runners.
   test_unit_shard:
     name: test_unit (${{ matrix.shard }}/${{ strategy.job-total }})
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 15
 
     strategy:
@@ -224,7 +224,7 @@ jobs:
   test_unit:
     if: ${{ always() }}
     needs: test_unit_shard
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 5
     steps:
       - name: Check unit test shards
@@ -237,7 +237,7 @@ jobs:
   # The rswag specs generate docs/api/openapi.yaml. Running them checks that
   # every documented request still gets the documented response.
   test_api_docs:
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 10
 
     env:
@@ -297,7 +297,7 @@ jobs:
   # the runner's CPUs), so they are split by file across several runners.
   test_system_shard:
     name: test_system (${{ matrix.shard }}/${{ strategy.job-total }})
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 15
 
     strategy:
@@ -399,7 +399,7 @@ jobs:
   test_system:
     if: ${{ always() }}
     needs: test_system_shard
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 5
     steps:
       - name: Check system test shards

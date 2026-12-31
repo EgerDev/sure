@@ -19,7 +19,7 @@ permissions:
 jobs:
   build-android:
     name: Build Android APK
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 30
     # Shared across all callers, not scoped to the tag or caller workflow.
     concurrency:

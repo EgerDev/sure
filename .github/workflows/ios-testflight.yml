@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   validate-release:
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     outputs:
       eligible: ${{ steps.release.outputs.eligible }}
     steps:
