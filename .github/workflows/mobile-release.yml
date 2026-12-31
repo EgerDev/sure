@@ -12,7 +12,7 @@ permissions:
 jobs:
   prepare_release:
     name: Prepare release tag
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
     outputs:
       tag_name: ${{ steps.release_tag.outputs.tag_name }}
@@ -96,7 +96,7 @@ jobs:
   release:
     name: Create Mobile GitHub Release
     needs: [build, prepare_release]
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
 
     permissions:

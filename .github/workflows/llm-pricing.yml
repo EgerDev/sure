@@ -20,7 +20,7 @@ jobs:
       actions: write
       contents: write
       pull-requests: write
-    runs-on: ubuntu-24.04
+    runs-on: instabox-medium
     timeout-minutes: 20
     env:
       BRANCH: automation/refresh-llm-pricing

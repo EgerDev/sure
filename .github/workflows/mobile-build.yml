@@ -9,7 +9,7 @@ permissions:
 jobs:
   prepare:
     name: Prepare build stamp
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 5
     outputs:
       stamp: ${{ steps.stamp.outputs.stamp }}
@@ -56,7 +56,7 @@ jobs:
   release:
     name: Create GitHub Release
     needs: [build, prepare]
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     timeout-minutes: 10
 
     permissions:

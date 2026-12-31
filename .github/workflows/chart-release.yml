@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   prepare_release:
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     outputs:
       tag_name: ${{ steps.tag.outputs.tag_name }}
       chart_version: ${{ steps.tag.outputs.chart_version }}
@@ -85,7 +85,7 @@ jobs:
 
   release:
     needs: [prepare_release, publish_chart]
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     steps:
       - name: Download Helm chart artifact
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
